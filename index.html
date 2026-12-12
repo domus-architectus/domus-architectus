@@ -4,12 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>DOMUS ARCHITECTUS | Витрина системы</title>
+  <title>Архитектор Антикризис | The Resilience Architect — официальный сайт Domus Architectus</title>
 
   <meta
     name="description"
-    content="DOMUS ARCHITECTUS — Каталог книг, прикладных протоколов и аудио-систем Архитектора Антикризиса."
+    content="Официальный сайт проекта «Архитектор Антикризис | The Resilience Architect» и экосистемы Domus Architectus. Книги, практические протоколы и инструменты личной устойчивости."
   />
+  <meta name="author" content="Архитектор Антикризис | The Resilience Architect" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Архитектор Антикризис | The Resilience Architect — Domus Architectus" />
+  <meta property="og:description" content="Официальный сайт проекта «Архитектор Антикризис | The Resilience Architect» и экосистемы Domus Architectus." />
+  <meta property="og:url" content="https://arhantic.vercel.app/" />
+  <meta property="og:image" content="/images/Gerb.png" />
 
   <link rel="icon" href="/favicon.png" />
 
@@ -300,8 +306,8 @@
           <div class="text-[13px] tracking-[.16em] text-white font-bold">
             DOMUS ARCHITECTUS
           </div>
-          <div class="text-[9px] tracking-[.15em] text-yellow-400/90 font-mono">
-            SYSTEM CATALOG
+          <div class="text-[9px] tracking-[.15em] text-yellow-400/90 font-mono" data-i18n="brand_subtitle">
+            OFFICIAL PROJECT WEBSITE
           </div>
         </div>
       </a>
@@ -356,6 +362,9 @@
           <h1 class="text-3xl md:text-5xl font-extrabold text-white mt-3 tracking-tight">
             DOMUS <span class="text-yellow-400">ARCHITECTUS</span>
           </h1>
+          <p class="mt-3 text-xs md:text-sm font-semibold tracking-wide text-yellow-400" data-i18n="official_identity">
+            Официальный сайт проекта «Архитектор Антикризис | The Resilience Architect» и экосистемы Domus Architectus.
+          </p>
           <p class="text-slate-300 text-sm md:text-base mt-2 max-w-xl" data-i18n="hero_sub">
             Книги, практические протоколы и инструменты для сохранения управления под нагрузкой.
           </p>
@@ -553,6 +562,8 @@
 
     const translations = {
       ru: {
+        brand_subtitle: "ОФИЦИАЛЬНЫЙ САЙТ ПРОЕКТА",
+        official_identity: "Официальный сайт проекта «Архитектор Антикризис | The Resilience Architect» и экосистемы Domus Architectus.",
         nav_catalog: "Витрина",
         nav_concept: "Скрижали Концепции",
         nav_audio: "Аудио Хаб",
@@ -583,6 +594,8 @@
         open: "Открыть", visit: "Перейти", watch: "Смотреть", profile: "Профиль", read: "Читать"
       },
       en: {
+        brand_subtitle: "OFFICIAL PROJECT WEBSITE",
+        official_identity: "Official website of the Architect Anti-Crisis | The Resilience Architect project and the Domus Architectus ecosystem.",
         nav_catalog: "Catalog",
         nav_concept: "Concept Tablets",
         nav_audio: "Audio Hub",
