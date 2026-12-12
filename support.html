@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Поддержать проект | Архитектор Антикризис</title>
+  <meta name="description" content="Добровольная поддержка развития авторского проекта «Архитектор Антикризис».">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #11110f;
+      --panel2: #171613;
+      --gold: #c9a45c;
+      --gold-light: #e4c783;
+      --text: #eeeae1;
+      --muted: #aaa397;
+      --line: rgba(201,164,92,.23);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); background:
+      radial-gradient(ellipse at 50% -10%, rgba(201,164,92,.13), transparent 42%),
+      var(--bg); font-family: Manrope, Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 40px, 1060px); margin: 0 auto; }
+    header { padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:var(--gold-light); font-size:12px; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+    .nav-links { display:flex; gap:24px; color:var(--muted); font-size:13px; }
+    .nav-links a:hover, .back:hover { color:var(--gold-light); }
+    .hero { text-align:center; padding:94px 0 55px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.24em; font-size:11px; font-weight:800; }
+    h1 { margin:18px 0 18px; font-size:clamp(34px, 6vw, 58px); line-height:1.12; letter-spacing:-.04em; }
+    .lead { max-width:690px; margin:0 auto; color:#c5beb1; font-size:clamp(15px, 2vw, 18px); }
+    .rule { width:70px; height:1px; margin:32px auto 0; background:var(--gold); }
+    .content { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; padding:20px 0 75px; }
+    .card { border:1px solid var(--line); border-radius:15px; background:linear-gradient(145deg, rgba(24,23,20,.96), rgba(13,13,12,.98)); padding:30px; }
+    .card h2 { margin:0 0 14px; font-size:20px; letter-spacing:-.02em; }
+    .card p { color:#c3bcae; margin:0 0 14px; font-size:14px; }
+    .method { display:flex; align-items:center; gap:15px; margin-top:24px; padding:19px; border:1px solid rgba(201,164,92,.3); border-radius:12px; background:rgba(201,164,92,.055); }
+    .symbol { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border-radius:10px; color:var(--gold-light); background:rgba(201,164,92,.12); font-size:21px; font-weight:800; }
+    .method-title { font-weight:800; font-size:15px; }
+    .method-note { color:var(--muted); font-size:12px; margin-top:3px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:10px; margin-top:19px; padding:14px 22px; border-radius:8px; background:linear-gradient(135deg, #e2c27e, #b88d45); color:#17130c; font-weight:800; font-size:14px; transition:transform .2s, filter .2s; }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .small { color:#918a7e !important; font-size:11px !important; margin-top:13px !important; }
+    .list { padding-left:18px; margin:15px 0 0; color:#c3bcae; font-size:14px; }
+    .list li { margin:8px 0; }
+    .notice { margin-top:20px; padding:17px 19px; border-left:2px solid var(--gold); background:rgba(201,164,92,.055); color:#bdb5a7; font-size:12px; }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:#827b70; font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .back { color:var(--gold); }
+    @media (max-width:760px) {
+      .content { grid-template-columns:1fr; }
+      .hero { padding:68px 0 40px; }
+      .nav-links { gap:13px; font-size:11px; }
+      .card { padding:23px; }
+    }
+    @media (max-width:420px) {
+      .wrap { width:min(100% - 28px, 1060px); }
+      .brand { font-size:10px; letter-spacing:.13em; }
+      .nav-links a:nth-child(2) { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Архитектор Антикризис</a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="consultations.html">Работа с Архитектором</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Domus Architectus · The Resilience Architect</div>
+      <h1>Поддержать проект</h1>
+      <p class="lead">«Архитектор Антикризис» развивается как независимый авторский проект. Добровольная поддержка помогает сохранять и развивать его материалы, инструменты и образовательные разработки.</p>
+      <div class="rule"></div>
+    </section>
+
+    <section class="content">
+      <article class="card">
+        <h2>Поддержка через ЮMoney</h2>
+        <p>Если материалы и идеи проекта оказались полезны, вы можете добровольно поддержать его развитие переводом через ЮMoney.</p>
+        <div class="method">
+          <div class="symbol">₽</div>
+          <div>
+            <div class="method-title">ЮMoney</div>
+            <div class="method-note">Разовый добровольный перевод</div>
+          </div>
+        </div>
+        <a class="btn" href="https://yoomoney.ru/to/4100119449152116" target="_blank" rel="noopener noreferrer">
+          Поддержать проект <span aria-hidden="true">↗</span>
+        </a>
+        <p class="small">Платёжная страница откроется на сайте ЮMoney.</p>
+      </article>
+
+      <aside class="card">
+        <h2>На что направляется поддержка</h2>
+        <p>Средства предназначены для развития авторского проекта и его инфраструктуры:</p>
+        <ul class="list">
+          <li>подготовка и публикация материалов;</li>
+          <li>разработка практических инструментов;</li>
+          <li>поддержка сайта и цифровых сервисов;</li>
+          <li>развитие образовательного направления.</li>
+        </ul>
+        <div class="notice">Поддержка добровольная. Она не является оплатой консультаций, товаров или иных услуг. Перевод не создаёт обязательства предоставить отправителю индивидуальную услугу или вознаграждение.</div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© Архитектор Антикризис · Domus Architectus</span>
+      <a class="back" href="index.html">Вернуться на главную →</a>
+    </div>
+  </footer>
+</body>
+</html>
