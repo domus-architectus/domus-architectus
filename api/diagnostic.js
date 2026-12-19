@@ -18,11 +18,15 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "invalid_payload" });
     }
 
+    const rawClientIp = req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "";
+    const clientIp = Array.isArray(rawClientIp) ? rawClientIp[0] : String(rawClientIp).split(",")[0].trim();
+
     const upstream = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Site-Secret": secret
+        "X-Site-Secret": secret,
+        "X-Client-IP": clientIp
       },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15000)
