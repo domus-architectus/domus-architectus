@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
-  <meta name="description" content="Работа с Архитектором Антикризис. Первичное обращение, анализ ситуации и авторская система личной устойчивости.">
-  <meta property="og:title" content="Работа с Архитектором | Domus Architectus">
+  <meta name="description" content="Антикризисная диагностика системы и работа с Архитектором. Опишите ситуацию, определите точку сбоя и отправьте заявку.">
+  <meta property="og:title" content="Антикризисная диагностика и работа с Архитектором | Domus Architectus">
   <meta property="og:description" content="От первичного обращения — к системной работе над устойчивостью и управлением собственной системой.">
-  <title>Работа с Архитектором | Domus Architectus</title>
+  <title>Антикризисная диагностика и работа с Архитектором | Domus Architectus</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,13 @@
     .step-number { color:rgba(214,168,75,.45); font:700 2rem "JetBrains Mono",monospace; }
     .language-button { color:#9ca3af; font:600 11px "JetBrains Mono",monospace; }
     .language-button.active { color:var(--gold); }
+    .form-field { width:100%; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.28); color:#e5e7eb; padding:14px 15px; outline:none; transition:border-color .2s,box-shadow .2s; }
+    .form-field:focus { border-color:rgba(214,168,75,.75); box-shadow:0 0 0 3px rgba(214,168,75,.10); }
+    .form-field::placeholder { color:#64748b; }
+    .form-label { display:block; margin-bottom:9px; color:#e5e7eb; font-size:.88rem; font-weight:700; }
+    .form-hint { display:block; margin-top:7px; color:#64748b; font-size:.72rem; line-height:1.5; }
+    .form-status { min-height:24px; font-size:.85rem; line-height:1.6; }
+    .consent-box { accent-color:#d6a84b; }
     @media(max-width:640px) { .container-domus { width:min(100% - 28px,1120px); } .section-space { padding:64px 0; } .hero-title { font-size:2.55rem; } }
   </style>
 </head>
@@ -66,7 +73,7 @@
         <h1 class="hero-title mx-auto max-w-5xl text-4xl font-black leading-[1.08] tracking-tight text-white md:text-6xl" data-i18n="hero_title">Не ищите готовых ответов.<br><span class="gold">Постройте систему решений.</span></h1>
         <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 md:text-lg" data-i18n="hero_text">Пространство для структурирования сложных ситуаций, восстановления управляемости и последовательной работы над личной устойчивостью.</p>
         <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a class="btn-domus" href="https://t.me/ask_arhitect_bot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram text-lg"></i><span data-i18n="hero_button">Задать вопрос Архитектору</span></a>
+          <a class="btn-domus" href="#diagnostic"><i class="fa-solid fa-clipboard-list text-lg"></i><span data-i18n="hero_button">Начать диагностику</span></a>
           <a class="btn-domus btn-quiet" href="#method"><i class="fa-solid fa-arrow-down"></i><span data-i18n="hero_more">Изучить подход</span></a>
         </div>
         <div class="mono mt-12 text-[10px] tracking-[.18em] text-slate-600" data-i18n="hero_note">ПЕРВЫЙ ШАГ — ТОЧНО СФОРМУЛИРОВАТЬ ЗАДАЧУ</div>
@@ -97,15 +104,79 @@
       </div>
     </div></section>
 
-    <section class="section-space"><div class="container-domus">
-      <div class="eyebrow mb-4" data-i18n="process_kicker">03 / ПОРЯДОК ВЗАИМОДЕЙСТВИЯ</div><h2 class="text-3xl font-extrabold text-white md:text-4xl" data-i18n="process_title">Как устроено обращение</h2>
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
-        <div><div class="mono text-3xl font-bold gold">01</div><h3 class="mt-4 text-lg font-bold text-white" data-i18n="process1_title">Опишите ситуацию</h3><p class="mt-2 text-sm leading-7 text-slate-400" data-i18n="process1_text">Напишите, что происходит, что вызывает наибольшие трудности и какого результата вы ожидаете.</p></div>
-        <div><div class="mono text-3xl font-bold gold">02</div><h3 class="mt-4 text-lg font-bold text-white" data-i18n="process2_title">Получите номер обращения</h3><p class="mt-2 text-sm leading-7 text-slate-400" data-i18n="process2_text">Бот зарегистрирует сообщение и присвоит ему индивидуальный номер. Ответ поступит в Telegram.</p></div>
-        <div><div class="mono text-3xl font-bold gold">03</div><h3 class="mt-4 text-lg font-bold text-white" data-i18n="process3_title">Определите следующий шаг</h3><p class="mt-2 text-sm leading-7 text-slate-400" data-i18n="process3_text">После рассмотрения обращения можно будет определить, достаточно ли ответа или требуется иной формат помощи.</p></div>
+    <section id="diagnostic" class="section-space border-y border-yellow-500/20 bg-[#09090c]">
+      <div class="container-domus">
+        <div class="max-w-3xl">
+          <div class="eyebrow mb-4" data-i18n="diagnostic_kicker">03 / АНТИКРИЗИСНАЯ ДИАГНОСТИКА · РАБОТА С АРХИТЕКТОРОМ</div>
+          <h2 class="text-3xl font-extrabold text-white md:text-4xl" data-i18n="diagnostic_title">Антикризисная диагностика системы</h2>
+          <p class="mt-4 leading-7 text-slate-400" data-i18n="diagnostic_intro">Это единая точка входа в работу с Архитектором. Опишите текущую ситуацию по пяти направлениям. Структура вопросов поможет отделить сам сбой от его причин, ограничений и ожидаемого результата.</p>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-[.78fr_1.22fr]">
+          <aside class="space-y-5">
+            <div class="panel p-6">
+              <div class="eyebrow" data-i18n="route_label">ПОРЯДОК РАБОТЫ</div>
+              <ol class="mt-5 space-y-5">
+                <li class="flex gap-4"><span class="step-number">01</span><div><div class="font-bold text-white" data-i18n="route1_title">Зафиксируйте сбой</div><p class="mt-1 text-sm leading-6 text-slate-400" data-i18n="route1_text">Опишите, что именно перестало работать или требует вмешательства.</p></div></li>
+                <li class="flex gap-4"><span class="step-number">02</span><div><div class="font-bold text-white" data-i18n="route2_title">Определите периметр</div><p class="mt-1 text-sm leading-6 text-slate-400" data-i18n="route2_text">Укажите, на что можно опереться, что уже предпринималось и какие есть ограничения.</p></div></li>
+                <li class="flex gap-4"><span class="step-number">03</span><div><div class="font-bold text-white" data-i18n="route3_title">Отправьте заявку</div><p class="mt-1 text-sm leading-6 text-slate-400" data-i18n="route3_text">Обращение поступит Архитектору и получит регистрационный номер.</p></div></li>
+                <li class="flex gap-4"><span class="step-number">04</span><div><div class="font-bold text-white" data-i18n="route4_title">Определите следующий шаг</div><p class="mt-1 text-sm leading-6 text-slate-400" data-i18n="route4_text">После изучения запроса будет определён возможный формат дальнейшей работы.</p></div></li>
+              </ol>
+            </div>
+            <div class="border border-white/10 p-5">
+              <div class="flex items-start gap-3"><i class="fa-solid fa-shield-halved gold mt-1"></i><p class="text-xs leading-6 text-slate-500" data-i18n="privacy_note">Не указывайте пароли, платёжные данные, номера документов и сведения, не относящиеся к запросу. Отправляя форму, вы соглашаетесь на обработку указанных сведений для рассмотрения обращения.</p></div>
+            </div>
+          </aside>
+
+          <div class="panel p-6 md:p-8">
+            <form id="diagnostic-form" class="space-y-6" novalidate>
+              <div>
+                <label class="form-label" for="failure"><span class="gold mono mr-2">01</span><span data-i18n="field_failure">Точка сбоя</span></label>
+                <textarea class="form-field" id="failure" name="failure" rows="3" required maxlength="3000" data-i18n-placeholder="ph_failure" placeholder="Что происходит сейчас? В чём состоит основная проблема?"></textarea>
+                <span class="form-hint" data-i18n="hint_failure">Опишите факты и ситуацию без необходимости подбирать специальные формулировки.</span>
+              </div>
+              <div>
+                <label class="form-label" for="target"><span class="gold mono mr-2">02</span><span data-i18n="field_target">Объект управления</span></label>
+                <textarea class="form-field" id="target" name="target" rows="3" required maxlength="3000" data-i18n-placeholder="ph_target" placeholder="Какая сфера или задача требует изменений?"></textarea>
+                <span class="form-hint" data-i18n="hint_target">Это может быть решение, работа, отношения, дисциплина, нагрузка или жизненный переход.</span>
+              </div>
+              <div>
+                <label class="form-label" for="steps"><span class="gold mono mr-2">03</span><span data-i18n="field_steps">Предпринятые шаги</span></label>
+                <textarea class="form-field" id="steps" name="steps" rows="3" required maxlength="3000" data-i18n-placeholder="ph_steps" placeholder="Что вы уже пробовали сделать? Что сработало, а что нет?"></textarea>
+              </div>
+              <div>
+                <label class="form-label" for="constraints"><span class="gold mono mr-2">04</span><span data-i18n="field_constraints">Ограничения и периметр</span></label>
+                <textarea class="form-field" id="constraints" name="constraints" rows="3" required maxlength="3000" data-i18n-placeholder="ph_constraints" placeholder="Какие ресурсы, сроки, обязательства или внешние условия нужно учитывать?"></textarea>
+              </div>
+              <div>
+                <label class="form-label" for="criterion"><span class="gold mono mr-2">05</span><span data-i18n="field_criterion">Критерий результата</span></label>
+                <textarea class="form-field" id="criterion" name="criterion" rows="3" required maxlength="3000" data-i18n-placeholder="ph_criterion" placeholder="По каким признакам вы поймёте, что ситуация изменилась в нужную сторону?"></textarea>
+              </div>
+              <div>
+                <label class="form-label" for="contact-method" data-i18n="contact_method_label">Канал для ответа</label>
+                <select class="form-field" id="contact-method" name="contact_method" required>
+                  <option value="telegram" data-i18n="contact_telegram">Telegram</option>
+                  <option value="email" data-i18n="contact_email">Email</option>
+                </select>
+                <div id="email-contact-wrap" class="mt-4 hidden">
+                  <label class="form-label" for="contact-email" data-i18n="contact_email_label">Адрес электронной почты</label>
+                  <input class="form-field" id="contact-email" name="contact_value" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" disabled>
+                </div>
+                <p class="form-hint" data-i18n="contact_hint">При выборе Telegram после отправки откроется ссылка для привязки заявки к вашему аккаунту.</p>
+              </div>
+              <label class="flex items-start gap-3 text-xs leading-6 text-slate-400">
+                <input class="consent-box mt-1 h-4 w-4 shrink-0" type="checkbox" id="consent" name="consent" required>
+                <span data-i18n="consent_text">Я согласен(на) на обработку сведений, указанных в форме, для рассмотрения моего обращения.</span>
+              </label>
+              <button id="submit-diagnostic" class="btn-domus w-full" type="submit"><i class="fa-solid fa-paper-plane"></i><span data-i18n="submit_button">Отправить заявку Архитектору</span></button>
+              <p id="form-status" class="form-status text-slate-400" role="status" aria-live="polite"></p>
+              <div id="telegram-link-wrap" class="hidden text-center"><a id="telegram-link" class="inline-flex items-center gap-2 text-sm font-semibold text-yellow-500 hover:text-yellow-300" href="https://t.me/ask_arhitect_bot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i><span data-i18n="telegram_bind_link">Привязать заявку в Telegram</span></a></div>
+              <p class="text-center text-xs text-slate-600" data-i18n="telegram_alternative">Если выбрали Email, ответ придёт на указанный адрес. Для Telegram потребуется привязать заявку по ссылке после отправки.</p>
+            </form>
+          </div>
+        </div>
       </div>
-      <div class="mt-10"><a class="btn-domus" href="https://t.me/ask_arhitect_bot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram text-lg"></i><span data-i18n="process_button">Перейти к обращению</span></a></div>
-    </div></section>
+    </section>
 
     <section class="section-space border-y border-white/10 bg-[#09090c]"><div class="container-domus">
       <div class="eyebrow mb-4" data-i18n="future_kicker">04 / РАЗВИТИЕ НАПРАВЛЕНИЯ</div><h2 class="text-3xl font-extrabold text-white md:text-4xl" data-i18n="future_title">Следующие уровни работы</h2><p class="mt-4 max-w-2xl leading-7 text-slate-400" data-i18n="future_text">Страница создаётся как основа будущей системы. Дополнительные форматы будут открываться постепенно — после организационной и правовой подготовки.</p>
@@ -118,7 +189,7 @@
 
     <section class="py-16"><div class="container-domus"><div class="panel mx-auto max-w-4xl p-6 md:p-8"><div class="flex items-start gap-4"><i class="fa-solid fa-shield-halved gold mt-1 text-xl"></i><div><h2 class="text-lg font-bold text-white" data-i18n="limits_title">Границы и назначение сервиса</h2><p class="mt-3 text-sm leading-7 text-slate-400" data-i18n="limits_text">На текущем этапе доступен канал первичных текстовых обращений. Он не является экстренной службой, не заменяет медицинскую или психиатрическую помощь и не предназначен для диагностики либо лечения заболеваний. При непосредственной угрозе жизни или безопасности обратитесь в местную экстренную службу. Будущие индивидуальные форматы будут запускаться отдельно после определения применимых правовых требований.</p></div></div></div></div></section>
 
-    <section class="gold-glow border-t border-yellow-500/20 py-20 text-center"><div class="container-domus"><div class="eyebrow mb-5" data-i18n="cta_kicker">НАЧАЛО РАБОТЫ</div><h2 class="mx-auto max-w-3xl text-3xl font-black text-white md:text-5xl" data-i18n="cta_title">Сформулируйте задачу.<br><span class="gold">Начните с первого шага.</span></h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400" data-i18n="cta_text">Первичное обращение отправляется через Telegram. Не включайте в сообщение пароли, платёжные данные и другую информацию, не относящуюся к вашему запросу.</p><a class="btn-domus mt-8" href="https://t.me/ask_arhitect_bot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram text-lg"></i><span data-i18n="cta_button">Открыть Telegram-бот</span></a></div></section>
+
   </main>
 
   <footer class="border-t border-white/10 py-8"><div class="container-domus flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
@@ -135,28 +206,28 @@
   <script>
     const translations = {
       ru: {
-        nav_home:"Главная",nav_catalog:"Витрина",nav_concept:"Концепция",nav_work:"Работа с Архитектором",nav_support:"Поддержать проект",nav_ask:"Обратиться",
-        hero_kicker:"ИНДИВИДУАЛЬНАЯ РАБОТА · DOMUS ARCHITECTUS",hero_title:'Не ищите готовых ответов.<br><span class="gold">Постройте систему решений.</span>',hero_text:"Пространство для структурирования сложных ситуаций, восстановления управляемости и последовательной работы над личной устойчивостью.",hero_button:"Задать вопрос Архитектору",hero_more:"Изучить подход",hero_note:"ПЕРВЫЙ ШАГ — ТОЧНО СФОРМУЛИРОВАТЬ ЗАДАЧУ",
-        areas_kicker:"01 / ОБЛАСТИ ОБРАЩЕНИЯ",areas_title:"С чем можно обратиться",areas_text:"Первичное обращение помогает обозначить ситуацию и понять, какой формат дальнейших действий может быть уместен.",
+        nav_home:"Главная",nav_catalog:"Витрина",nav_concept:"Концепция",nav_work:"Диагностика и работа",nav_support:"Поддержать проект",nav_ask:"Обратиться",
+        hero_kicker:"АНТИКРИЗИСНАЯ ДИАГНОСТИКА · DOMUS ARCHITECTUS",hero_title:'Не ищите готовых ответов.<br><span class="gold">Постройте систему решений.</span>',hero_text:"Опишите ситуацию, определите точку сбоя и сформулируйте результат, к которому необходимо прийти. Это единый вход в работу с Архитектором.",hero_button:"Начать диагностику",hero_more:"Изучить подход",hero_note:"ПЕРВЫЙ ШАГ — ТОЧНО СФОРМУЛИРОВАТЬ ЗАДАЧУ",
+        areas_kicker:"01 / ОБЛАСТИ ОБРАЩЕНИЯ",areas_title:"С чем можно обратиться",areas_text:"Диагностика предназначена для ситуаций, в которых требуется восстановить управляемость, прояснить приоритеты или выстроить последовательность действий.",
         area1_title:"Кризис и неопределённость",area1_text:"Сложная ситуация, потеря ориентиров, необходимость действовать в условиях давления.",area2_title:"Потеря управляемости",area2_text:"Перегрузка, хаотичные действия, трудности с восстановлением рабочего ритма.",area3_title:"Истощение и выгорание",area3_text:"Снижение ресурса, накопленная усталость, необходимость пересмотреть нагрузку.",area4_title:"Принятие решений",area4_text:"Конфликт вариантов, сложный выбор, оценка рисков и последствий.",area5_title:"Самоорганизация",area5_text:"Дисциплина, границы, устойчивые привычки и организация повседневных действий.",area6_title:"Переходный этап",area6_text:"Изменение жизненных обстоятельств, пересборка приоритетов и следующего маршрута.",
         method_kicker:"02 / МЕТОДОЛОГИЧЕСКАЯ ОСНОВА",method_title:"Система личной устойчивости",method_text:"Рабочая модель рассматривает человека как систему взаимосвязанных уровней. Изменения начинаются с оценки текущего состояния и переходят к конкретным действиям.",
         stage1:"Состояние",stage1_sub:"Стабилизация и наблюдение",stage2:"Мышление",stage2_sub:"Оценка и ясность",stage3:"Воля",stage3_sub:"Выбор и внутреннее решение",stage4:"Действие",stage4_sub:"Практический шаг",stage5:"Структура",stage5_sub:"Закрепление порядка",stage6:"Адаптация",stage6_sub:"Проверка и корректировка",
-        process_kicker:"03 / ПОРЯДОК ВЗАИМОДЕЙСТВИЯ",process_title:"Как устроено обращение",process1_title:"Опишите ситуацию",process1_text:"Напишите, что происходит, что вызывает наибольшие трудности и какого результата вы ожидаете.",process2_title:"Получите номер обращения",process2_text:"Бот зарегистрирует сообщение и присвоит ему индивидуальный номер. Ответ поступит в Telegram.",process3_title:"Определите следующий шаг",process3_text:"После рассмотрения обращения можно будет определить, достаточно ли ответа или требуется иной формат помощи.",process_button:"Перейти к обращению",
-        future_kicker:"04 / РАЗВИТИЕ НАПРАВЛЕНИЯ",future_title:"Следующие уровни работы",future_text:"Страница создаётся как основа будущей системы. Дополнительные форматы будут открываться постепенно — после организационной и правовой подготовки.",future1_label:"НАПРАВЛЕНИЕ 01",future1_title:"Индивидуальные встречи",future1_text:"Возможность предметно разбирать запрос и формировать последовательность практических шагов.",future2_label:"НАПРАВЛЕНИЕ 02",future2_title:"Дистанционный формат",future2_text:"Организованная работа онлайн с понятными правилами, границами и каналами связи.",future3_label:"НАПРАВЛЕНИЕ 03",future3_title:"Программы сопровождения",future3_text:"Длительная работа с этапами, практическими заданиями и оценкой динамики.",future_status:"ПЛАНИРУЕТСЯ",
-        limits_title:"Границы и назначение сервиса",limits_text:"На текущем этапе доступен канал первичных текстовых обращений. Он не является экстренной службой, не заменяет медицинскую или психиатрическую помощь и не предназначен для диагностики либо лечения заболеваний. При непосредственной угрозе жизни или безопасности обратитесь в местную экстренную службу. Будущие индивидуальные форматы будут запускаться отдельно после определения применимых правовых требований.",
-        cta_kicker:"НАЧАЛО РАБОТЫ",cta_title:'Сформулируйте задачу.<br><span class="gold">Начните с первого шага.</span>',cta_text:"Первичное обращение отправляется через Telegram. Не включайте в сообщение пароли, платёжные данные и другую информацию, не относящуюся к вашему запросу.",cta_button:"Открыть Telegram-бот",footer_home:"Главная",footer_concept:"Концепция",footer_support:"Поддержать проект"
+        diagnostic_kicker:"03 / АНТИКРИЗИСНАЯ ДИАГНОСТИКА · РАБОТА С АРХИТЕКТОРОМ",diagnostic_title:"Антикризисная диагностика системы",diagnostic_intro:"Это единая точка входа в работу с Архитектором. Опишите текущую ситуацию по пяти направлениям. Структура вопросов поможет отделить сам сбой от его причин, ограничений и ожидаемого результата.",route_label:"ПОРЯДОК РАБОТЫ",route1_title:"Зафиксируйте сбой",route1_text:"Опишите, что именно перестало работать или требует вмешательства.",route2_title:"Определите периметр",route2_text:"Укажите, на что можно опереться, что уже предпринималось и какие есть ограничения.",route3_title:"Отправьте заявку",route3_text:"Обращение поступит Архитектору и получит регистрационный номер.",route4_title:"Определите следующий шаг",route4_text:"После изучения запроса будет определён возможный формат дальнейшей работы.",
+        field_failure:"Точка сбоя",field_target:"Объект управления",field_steps:"Предпринятые шаги",field_constraints:"Ограничения и периметр",field_criterion:"Критерий результата",ph_failure:"Что происходит сейчас? В чём состоит основная проблема?",ph_target:"Какая сфера или задача требует изменений?",ph_steps:"Что вы уже пробовали сделать? Что сработало, а что нет?",ph_constraints:"Какие ресурсы, сроки, обязательства или внешние условия нужно учитывать?",ph_criterion:"По каким признакам вы поймёте, что ситуация изменилась в нужную сторону?",hint_failure:"Опишите факты и ситуацию без необходимости подбирать специальные формулировки.",hint_target:"Это может быть решение, работа, отношения, дисциплина, нагрузка или жизненный переход.",privacy_note:"Не указывайте пароли, платёжные данные, номера документов и сведения, не относящиеся к запросу. Отправляя форму, вы соглашаетесь на обработку указанных сведений для рассмотрения обращения.",contact_method_label:"Канал для ответа",contact_telegram:"Telegram — ответ в боте",contact_email:"Email — ответ на почту",contact_email_label:"Адрес электронной почты",contact_hint:"При выборе Telegram после отправки откроется ссылка для привязки заявки к вашему аккаунту.",telegram_bind_link:"Привязать заявку в Telegram",consent_text:"Я согласен(на) на обработку сведений, указанных в форме, для рассмотрения моего обращения.",submit_button:"Отправить заявку Архитектору",telegram_alternative:"Если выбрали Email, ответ придёт на указанный адрес. Для Telegram потребуется привязать заявку по ссылке после отправки.",telegram_link:"Открыть Telegram-бот",status_sending:"Отправка обращения…",status_success:"Заявка зарегистрирована. Номер обращения: ",status_telegram_next:" Откройте ссылку ниже, чтобы привязать Telegram.",status_email_next:" Ответ будет направлен на указанную почту.",status_error:"Не удалось отправить заявку. Попробуйте ещё раз или воспользуйтесь Telegram-ботом.",status_validation:"Заполните все пять полей и подтвердите согласие на обработку сведений.",
+        future_kicker:"04 / РАЗВИТИЕ НАПРАВЛЕНИЯ",future_title:"Следующие уровни работы",future_text:"Дополнительные форматы будут открываться постепенно — после организационной и правовой подготовки.",future1_label:"НАПРАВЛЕНИЕ 01",future1_title:"Индивидуальные встречи",future1_text:"Возможность предметно разбирать запрос и формировать последовательность практических шагов.",future2_label:"НАПРАВЛЕНИЕ 02",future2_title:"Дистанционный формат",future2_text:"Организованная работа онлайн с понятными правилами, границами и каналами связи.",future3_label:"НАПРАВЛЕНИЕ 03",future3_title:"Программы сопровождения",future3_text:"Длительная работа с этапами, практическими заданиями и оценкой динамики.",future_status:"ПЛАНИРУЕТСЯ",
+        limits_title:"Границы и назначение сервиса",limits_text:"Форма предназначена для первичного описания ситуации и рассмотрения обращения. Сервис не является экстренной службой, не заменяет медицинскую или психиатрическую помощь и не предназначен для диагностики либо лечения заболеваний. При непосредственной угрозе жизни или безопасности обратитесь в местную экстренную службу. Будущие индивидуальные форматы будут запускаться отдельно после определения применимых правовых требований.",footer_home:"Главная",footer_concept:"Концепция",footer_support:"Поддержать проект"
       },
       en: {
-        nav_home:"Home",nav_catalog:"Catalog",nav_concept:"Concept",nav_work:"Work with the Architect",nav_support:"Support the Project",nav_ask:"Contact",
-        hero_kicker:"INDIVIDUAL WORK · DOMUS ARCHITECTUS",hero_title:'Do not look for ready-made answers.<br><span class="gold">Build a system for decisions.</span>',hero_text:"A space to structure difficult situations, restore a sense of control, and work methodically on personal resilience.",hero_button:"Ask the Architect",hero_more:"Explore the approach",hero_note:"THE FIRST STEP IS TO DEFINE THE TASK CLEARLY",
-        areas_kicker:"01 / AREAS OF REQUEST",areas_title:"What you can reach out about",areas_text:"An initial message helps outline the situation and identify what kind of next step may be appropriate.",area1_title:"Crisis and uncertainty",area1_text:"A difficult situation, loss of direction, or the need to act under pressure.",area2_title:"Loss of control",area2_text:"Overload, chaotic actions, and difficulty restoring a workable routine.",area3_title:"Exhaustion and burnout",area3_text:"Reduced capacity, accumulated fatigue, and the need to reassess workload.",area4_title:"Decision-making",area4_text:"Conflicting options, difficult choices, and assessing risks and consequences.",area5_title:"Self-organisation",area5_text:"Discipline, boundaries, sustainable habits, and organising everyday actions.",area6_title:"Periods of transition",area6_text:"Changing life circumstances, rebuilding priorities, and defining the next route.",
+        nav_home:"Home",nav_catalog:"Catalog",nav_concept:"Concept",nav_work:"Diagnosis & Work",nav_support:"Support the Project",nav_ask:"Contact",
+        hero_kicker:"CRISIS SYSTEM DIAGNOSTIC · DOMUS ARCHITECTUS",hero_title:'Do not look for ready-made answers.<br><span class="gold">Build a system for decisions.</span>',hero_text:"Describe the situation, identify the point of failure, and define the outcome you need. This is the single entry point for working with the Architect.",hero_button:"Start the diagnostic",hero_more:"Explore the approach",hero_note:"THE FIRST STEP IS TO DEFINE THE TASK CLEARLY",
+        areas_kicker:"01 / AREAS OF REQUEST",areas_title:"What you can reach out about",areas_text:"The diagnostic is intended for situations that require restoring control, clarifying priorities, or establishing a sequence of actions.",area1_title:"Crisis and uncertainty",area1_text:"A difficult situation, loss of direction, or the need to act under pressure.",area2_title:"Loss of control",area2_text:"Overload, chaotic actions, and difficulty restoring a workable routine.",area3_title:"Exhaustion and burnout",area3_text:"Reduced capacity, accumulated fatigue, and the need to reassess workload.",area4_title:"Decision-making",area4_text:"Conflicting options, difficult choices, and assessing risks and consequences.",area5_title:"Self-organisation",area5_text:"Discipline, boundaries, sustainable habits, and organising everyday actions.",area6_title:"Periods of transition",area6_text:"Changing life circumstances, rebuilding priorities, and defining the next route.",
         method_kicker:"02 / METHODOLOGICAL FOUNDATION",method_title:"A system of personal resilience",method_text:"The working model views a person as a system of interconnected levels. Change begins with assessing the current state and moves towards concrete action.",stage1:"State",stage1_sub:"Stabilisation and observation",stage2:"Thinking",stage2_sub:"Assessment and clarity",stage3:"Will",stage3_sub:"Choice and internal decision",stage4:"Action",stage4_sub:"Practical step",stage5:"Structure",stage5_sub:"Establishing order",stage6:"Adaptation",stage6_sub:"Review and adjustment",
-        process_kicker:"03 / HOW IT WORKS",process_title:"The request process",process1_title:"Describe the situation",process1_text:"Explain what is happening, what is most difficult, and what outcome you hope to achieve.",process2_title:"Receive a reference number",process2_text:"The bot registers your message and assigns a unique reference number. A response will be sent in Telegram.",process3_title:"Determine the next step",process3_text:"After reviewing your request, we can determine whether a written response is sufficient or another format may be needed.",process_button:"Submit a request",
-        future_kicker:"04 / FUTURE DEVELOPMENT",future_title:"Further levels of work",future_text:"This page is the foundation for a future system. Additional formats will be introduced gradually, after organisational and legal preparation.",future1_label:"AREA 01",future1_title:"Individual sessions",future1_text:"An opportunity to examine a request in detail and develop a sequence of practical steps.",future2_label:"AREA 02",future2_title:"Remote format",future2_text:"Structured online work with clear rules, boundaries, and communication channels.",future3_label:"AREA 03",future3_title:"Ongoing programmes",future3_text:"Longer-term work with defined stages, practical tasks, and progress reviews.",future_status:"PLANNED",
-        limits_title:"Service scope and boundaries",limits_text:"At this stage, only an initial written contact channel is available. It is not an emergency service, does not replace medical or psychiatric care, and is not intended to diagnose or treat medical conditions. If there is an immediate threat to life or safety, contact your local emergency service. Future individual formats will be launched separately once applicable legal requirements have been determined.",cta_kicker:"GETTING STARTED",cta_title:'Define the task.<br><span class="gold">Take the first step.</span>',cta_text:"Initial requests are submitted through Telegram. Do not include passwords, payment details, or information unrelated to your request.",cta_button:"Open the Telegram bot",footer_home:"Home",footer_concept:"Concept",footer_support:"Support the Project"
+        diagnostic_kicker:"03 / CRISIS SYSTEM DIAGNOSTIC · WORK WITH THE ARCHITECT",diagnostic_title:"Crisis system diagnostic",diagnostic_intro:"This is the single entry point for working with the Architect. Describe your current situation across five areas. The questions help distinguish the failure itself from its causes, constraints, and intended outcome.",route_label:"HOW IT WORKS",route1_title:"Identify the failure",route1_text:"Describe what is no longer working or requires intervention.",route2_title:"Define the perimeter",route2_text:"Explain what resources are available, what you have tried, and what constraints apply.",route3_title:"Submit the request",route3_text:"Your request will be delivered to the Architect and assigned a reference number.",route4_title:"Determine the next step",route4_text:"After reviewing the request, a possible format for further work can be identified.",
+        field_failure:"Point of failure",field_target:"Area to be addressed",field_steps:"Steps already taken",field_constraints:"Constraints and perimeter",field_criterion:"Success criterion",ph_failure:"What is happening now? What is the main problem?",ph_target:"Which area or task needs to change?",ph_steps:"What have you already tried? What worked and what did not?",ph_constraints:"What resources, deadlines, obligations, or external conditions should be considered?",ph_criterion:"What would show you that the situation has changed in the right direction?",hint_failure:"Describe the facts and situation in your own words.",hint_target:"This may involve a decision, work, relationships, discipline, workload, or a life transition.",privacy_note:"Do not include passwords, payment details, document numbers, or information unrelated to your request. By submitting the form, you consent to the processing of the information provided for the purpose of reviewing your request.",contact_method_label:"Reply channel",contact_telegram:"Telegram — reply in the bot",contact_email:"Email — reply by email",contact_email_label:"Email address",contact_hint:"If you choose Telegram, a link will appear after submission to connect the request to your account.",telegram_bind_link:"Link request to Telegram",consent_text:"I consent to the processing of the information provided in this form for the purpose of reviewing my request.",submit_button:"Submit request to the Architect",telegram_alternative:"For Email, the reply will be sent to the address provided. For Telegram, link your request using the link shown after submission.",telegram_link:"Open Telegram bot",status_sending:"Submitting your request…",status_success:"Your request has been registered. Reference number: ",status_telegram_next:" Open the link below to connect your Telegram account.",status_email_next:" The reply will be sent to the email address provided.",status_error:"Your request could not be submitted. Please try again or use the Telegram bot.",status_validation:"Complete all five fields and confirm your consent.",
+        future_kicker:"04 / FUTURE DEVELOPMENT",future_title:"Further levels of work",future_text:"Additional formats will be introduced gradually, after organisational and legal preparation.",future1_label:"AREA 01",future1_title:"Individual sessions",future1_text:"An opportunity to examine a request in detail and develop a sequence of practical steps.",future2_label:"AREA 02",future2_title:"Remote format",future2_text:"Structured online work with clear rules, boundaries, and communication channels.",future3_label:"AREA 03",future3_title:"Ongoing programmes",future3_text:"Longer-term work with defined stages, practical tasks, and progress reviews.",future_status:"PLANNED",
+        limits_title:"Service scope and boundaries",limits_text:"The form is intended for an initial description of a situation and review of a request. This service is not an emergency service, does not replace medical or psychiatric care, and is not intended to diagnose or treat medical conditions. If there is an immediate threat to life or safety, contact your local emergency service. Future individual formats will be launched separately once applicable legal requirements have been determined.",footer_home:"Home",footer_concept:"Concept",footer_support:"Support the Project"
       }
     };
-
     function setLanguage(lang) {
       const dict = translations[lang] || translations.ru;
       document.documentElement.lang = lang;
@@ -166,8 +237,87 @@
       });
       document.getElementById("lang-ru").classList.toggle("active", lang === "ru");
       document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+      });
       try { localStorage.setItem("domus-language", lang); } catch(e) {}
     }
+
+    const diagnosticForm = document.getElementById("diagnostic-form");
+    const submitButton = document.getElementById("submit-diagnostic");
+    const formStatus = document.getElementById("form-status");
+    const contactMethod = document.getElementById("contact-method");
+    const emailWrap = document.getElementById("email-contact-wrap");
+    const emailInput = document.getElementById("contact-email");
+    const telegramWrap = document.getElementById("telegram-link-wrap");
+    const telegramLink = document.getElementById("telegram-link");
+
+    function updateContactField() {
+      const emailSelected = contactMethod.value === "email";
+      emailWrap.classList.toggle("hidden", !emailSelected);
+      emailInput.disabled = !emailSelected;
+      emailInput.required = emailSelected;
+    }
+    contactMethod.addEventListener("change", updateContactField);
+    updateContactField();
+
+    diagnosticForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const lang = document.documentElement.lang === "en" ? "en" : "ru";
+      const dict = translations[lang];
+      const formData = new FormData(diagnosticForm);
+      const method = contactMethod.value;
+      const payload = {
+        failure: String(formData.get("failure") || "").trim(),
+        target: String(formData.get("target") || "").trim(),
+        steps: String(formData.get("steps") || "").trim(),
+        constraints: String(formData.get("constraints") || "").trim(),
+        criterion: String(formData.get("criterion") || "").trim(),
+        contact_method: method,
+        contact_value: method === "email" ? String(emailInput.value || "").trim() : "telegram",
+        consent: document.getElementById("consent").checked
+      };
+      const requiredText = [payload.failure,payload.target,payload.steps,payload.constraints,payload.criterion];
+      if (requiredText.some(value => !value) || !payload.consent || (method === "email" && !emailInput.checkValidity())) {
+        formStatus.textContent = dict.status_validation;
+        formStatus.className = "form-status text-amber-400";
+        diagnosticForm.reportValidity();
+        return;
+      }
+      submitButton.disabled = true;
+      submitButton.classList.add("opacity-50", "cursor-not-allowed");
+      telegramWrap.classList.add("hidden");
+      formStatus.textContent = dict.status_sending;
+      formStatus.className = "form-status text-slate-400";
+      try {
+        const response = await fetch("/api/diagnostic", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        let result = {};
+        try { result = await response.json(); } catch (_) {}
+        if (!response.ok || result.ok !== true) throw new Error("request_failed");
+        formStatus.textContent = dict.status_success + (result.ticket || "—");
+        formStatus.className = "form-status text-emerald-400";
+        if (result.telegram_link) {
+          telegramLink.href = result.telegram_link;
+          telegramWrap.classList.remove("hidden");
+          formStatus.textContent += dict.status_telegram_next;
+        } else if (method === "email") {
+          formStatus.textContent += dict.status_email_next;
+        }
+        diagnosticForm.reset();
+        updateContactField();
+      } catch (error) {
+        formStatus.textContent = dict.status_error;
+        formStatus.className = "form-status text-rose-400";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+    });
 
     document.getElementById("year").textContent = new Date().getFullYear();
     let initialLanguage = "ru";
