@@ -113,7 +113,14 @@ async function sendTelegram(chatId, text, replyMarkup = null) {
 }
 
 // Временное хранилище сессий
-let gumroadSessions = {};
+function markerValue(text, marker) {
+    const line = String(text || "").split("\n").find(item => item.startsWith(marker));
+    return line ? line.slice(marker.length).trim() : "";
+}
+function extractUrl(text, domain) {
+    const matches = String(text || "").match(/https?:\/\/[^\s<>]+/g) || [];
+    return matches.find(url => url.includes(domain)) || "";
+}
 
 module.exports = async (req, res) => {
     if (req.method !== "POST") {
@@ -142,23 +149,18 @@ module.exports = async (req, res) => {
                 return res.status(200).send("ОК");
             }
 
-            // Сценарий 1: Дозаливка (связывание) Gumroad-ссылки с конкретной Ridero книгой
-            if (gumroadSessions[chatId] && gumroadSessions[chatId].gumroadUrl && gumroadSessions[chatId].awaitingRideroBinding) {
-                if (text.includes("ridero.ru")) {
-                    const cleanRideroUrl = text.match(/(https?:\/\/[^\s]+)/)?.[0]?.split("?")[0] || text;
-                    const urlParts = cleanRideroUrl.replace(/\/$/, "").split("/");
-                    const bookSlug = urlParts[urlParts.length - 1];
-                    const fullUrl = gumroadSessions[chatId].gumroadUrl;
-
-                    await sendTelegram(chatId, "🔄 Найдена связующая ссылка Ridero. Начинаю процедуру интеграции в существующую карточку...");
-                    await finalizeProductCreation(chatId, { type: 'gumroad_bind', url: fullUrl, rideroSlug: bookSlug });
-                    
-                    delete gumroadSessions[chatId];
-                    return res.status(200).send("ОК");
-                } else {
-                    await sendTelegram(chatId, "⚠️ Отправьте корректную ссылку на Ridero для связывания, либо отправьте Gumroad заново для выбора другой категории.");
+            // Привязка Gumroad к уже опубликованной книге через ответ на ForceReply.
+            const bindingGumroadUrl = markerValue(message.reply_to_message?.text, "GUMROAD_BIND_URL:");
+            if (bindingGumroadUrl) {
+                const cleanRideroUrl = extractUrl(text, "ridero.ru").split("?")[0].replace(/\/$/, "");
+                if (!cleanRideroUrl) {
+                    await sendTelegram(chatId, "⚠️ Ответьте на запрос ссылкой Ridero. Ссылка Gumroad сохранена в запросе бота.");
                     return res.status(200).send("ОК");
                 }
+                const bookSlug = cleanRideroUrl.split("/").pop();
+                await sendTelegram(chatId, "🔄 Проверяю существующую карточку и добавляю в неё кнопку Gumroad. Новая карточка создаваться не будет...");
+                await finalizeProductCreation(chatId, { type: "gumroad_bind", url: bindingGumroadUrl, rideroSlug: bookSlug });
+                return res.status(200).send("ОК");
             }
 
             // УМНЫЙ ТЕКСТОВЫЙ ПЕРЕХВАТЧИК (Для обхода кнопок при вводе вроде: "музыка [ссылка]")
@@ -175,9 +177,7 @@ module.exports = async (req, res) => {
             // Сценарий 2: Первичная прямая ссылка Gumroad (Мерч, Музыка или Дозаливка книги)
             if (text.includes("gumroad.com")) {
                 const cleanUrl = (text.match(/(https?:\/\/[^\s]+)/)?.[0] || text).split("?")[0].trim();
-                gumroadSessions[chatId] = { gumroadUrl: cleanUrl };
-
-                const keyboard = {
+const keyboard = {
                     inline_keyboard: [
                         [
                             { text: "🎵 Музыка / Аудио", callback_data: "gmr_music" },
@@ -187,7 +187,7 @@ module.exports = async (req, res) => {
                     ]
                 };
                 
-                await sendTelegram(chatId, "Прямая ссылка Gumroad принята. Выберите тип контента или привязку к книге:", keyboard);
+                await sendTelegram(chatId, "Прямая ссылка Gumroad принята. Выберите тип контента или привязку к книге:\nGUMROAD_URL: " + cleanUrl, keyboard);
                 return res.status(200).send("ОК");
             }
 
@@ -197,9 +197,7 @@ module.exports = async (req, res) => {
                 const urlParts = cleanUrl.split("?")[0].replace(/\/$/, "").split("/");
                 const bookSlug = urlParts[urlParts.length - 1];
 
-                gumroadSessions[chatId] = { bookSlug: bookSlug };
-
-                const keyboard = {
+const keyboard = {
                     inline_keyboard: [
                         [
                             { text: "📘 Прикладное руководство", callback_data: "rid_applied" },
@@ -208,7 +206,7 @@ module.exports = async (req, res) => {
                     ]
                 };
                 
-                await sendTelegram(chatId, "Ссылка Ridero принята. Выберите категорию для публикации на сайте:", keyboard);
+                await sendTelegram(chatId, "Ссылка Ridero принята. Выберите категорию для публикации на сайте:\nRIDERO_SLUG: " + bookSlug, keyboard);
                 return res.status(200).send("ОК");
             }
 
@@ -222,26 +220,19 @@ module.exports = async (req, res) => {
 
             // Обработка выбора категории для Ridero (сразу отправляем на сборку без лишних вопросов)
             if (data === "rid_applied" || data === "rid_fiction") {
-                if (!gumroadSessions[chatId] || !gumroadSessions[chatId].bookSlug) {
-                    throw new Error("Сессия Ridero не найдена. Отправьте ссылку заново.");
-                }
-
+                const bookSlug = markerValue(callbackQuery.message.text, "RIDERO_SLUG:");
+                if (!bookSlug) throw new Error("Не удалось восстановить ссылку Ridero. Отправьте её боту заново.");
                 const category = data.replace("rid_", "");
-                const bookSlug = gumroadSessions[chatId].bookSlug;
-                delete gumroadSessions[chatId]; 
-
-                await sendTelegram(chatId, "🔄 Категория определена. Запускаю сборку и публикацию книги на витрине...");
+await sendTelegram(chatId, "🔄 Категория определена. Запускаю сборку и публикацию книги на витрине...");
                 await finalizeProductCreation(chatId, { type: 'ridero', slug: bookSlug, category: category, extraGumroad: null });
                 return res.status(200).send("ОК");
             }
 
             // Нажата кнопка привязать к книге Ridero
             if (data === "gmr_book") {
-                if (!gumroadSessions[chatId] || !gumroadSessions[chatId].gumroadUrl) {
-                    throw new Error("Сессия Gumroad не найдена.");
-                }
-                gumroadSessions[chatId].awaitingRideroBinding = true;
-                await sendTelegram(chatId, "🔗 Отлично. Теперь отправьте боту ссылку Ridero на книгу, в которую нужно вписать эту ссылку Gumroad:");
+                const fullUrl = markerValue(callbackQuery.message.text, "GUMROAD_URL:");
+                if (!fullUrl) throw new Error("Не удалось восстановить ссылку Gumroad. Отправьте её боту заново.");
+                await sendTelegram(chatId, "🔗 Ссылка Gumroad сохранена. Ответьте на это сообщение прямой ссылкой Ridero на уже опубликованную книгу.\nGUMROAD_BIND_URL: " + fullUrl, { force_reply: true, selective: true });
                 return res.status(200).send("ОК");
             }
 
@@ -249,14 +240,9 @@ module.exports = async (req, res) => {
             if (data.startsWith("gmr_")) {
                 const category = data.replace("gmr_", ""); 
                 
-                if (!gumroadSessions[chatId] || !gumroadSessions[chatId].gumroadUrl) {
-                    throw new Error("Сессия Gumroad не найдена. Отправьте ссылку заново.");
-                }
-
-                const fullUrl = gumroadSessions[chatId].gumroadUrl;
-                delete gumroadSessions[chatId]; 
-
-                await sendTelegram(chatId, `🔄 Запускаю тактический парсинг Gumroad для категории: ${category}...`);
+                const fullUrl = markerValue(callbackQuery.message.text, "GUMROAD_URL:");
+                if (!fullUrl) throw new Error("Не удалось восстановить ссылку Gumroad. Отправьте её боту заново.");
+await sendTelegram(chatId, `🔄 Запускаю тактический парсинг Gumroad для категории: ${category}...`);
                 await finalizeProductCreation(chatId, { type: 'gumroad', url: fullUrl, category: category });
                 return res.status(200).send("ОК");
             }
@@ -296,17 +282,18 @@ async function finalizeProductCreation(chatId, config) {
         };
         targetLinkForPromo = bookUrl;
     } 
-    else if (config.type === 'gumroad' || config.type === 'gumroad_bind') {
+    else if (config.type === 'gumroad_bind') {
+        incomingProduct = { links: { ridero: "", gumroad: config.url } };
+        targetLinkForPromo = config.url;
+    }
+    else if (config.type === 'gumroad') {
         const data = await parseGumroad(config.url);
         incomingProduct = {
-            category: config.category || "applied", 
+            category: config.category || "applied",
             title: data.title,
             description: data.description,
             cover: data.cover,
-            links: { 
-                ridero: "", 
-                gumroad: config.url 
-            }
+            links: { ridero: "", gumroad: config.url }
         };
         targetLinkForPromo = config.url;
     }
@@ -385,22 +372,26 @@ async function finalizeProductCreation(chatId, config) {
     });
 
     const statusMessage = isUpdated
-        ? `✅ Успешно вписано! Ссылка Gumroad привязана внутрь карточки книги "${escapeHTML(incomingProduct.title)}".`
-        : `✅ Успех! Новый проект "${escapeHTML(incomingProduct.title)}" добавлен на витрину сайта.`;
+        ? `✅ Ссылка Gumroad добавлена в карточку «${escapeHTML(incomingProduct.title)}».`
+        : `✅ Новый проект «${escapeHTML(incomingProduct.title)}» добавлен на витрину сайта.`;
 
-    await sendTelegram(chatId, `${statusMessage}\n\n🔄 Перехожу к фазе ИИ: генерация промо-поста...`);
+    if (config.type === "gumroad_bind" && isUpdated) {
+        await sendTelegram(chatId, statusMessage + "\n\nВ карточке книги появится отдельная кнопка Gumroad. Повторный пост в канал не отправлялся.");
+        return;
+    }
+    await sendTelegram(chatId, statusMessage + "\n\nГотовлю редакционный пост для канала...");
 
     // 2. БЛОК ИИ: ГЕНЕРАЦИЯ ИНФОРМАЦИОННОГО ПОСТА
     try {
-        const systemInstruction = 
-            "Ты — строгий информационный робот-автомат. Твоя единственная задача — переписать аннотацию в виде сухого новостного сообщения.\n" +
-            "Категорически запрещено: общаться с пользователем, писать вводные фразы вроде 'Вот ваш пост', использовать списки, дефисы, любые эмодзи, капслок, восклицательные знаки и вопросы.\n" +
-            "Запрещено использовать призывы к покупке.\n" +
-            "СТРУКТУРА ВЫХОДА:\n" +
-            "Вышел новый проект НАЗВАНИЕ.\n" +
-            "Суть проекта и аннотация материала: ТЕКСТ АННОТАЦИИ ОДНИМ СПЛОШНЫМ АБЗАЦЕМ БЕЗ ЗНАЧКОВ.\n" +
-            "Ссылка на проект: ССЫЛКА.";
-
+        const systemInstruction =
+            "Ты — редактор издательского канала Domus Architectus. Подготовь содержательный, литературно выверенный анонс книги на русском языке. " +
+            "Не выдумывай факты, содержание, отзывы, результаты, авторские регалии или целевую аудиторию, если этого нет в названии и аннотации. " +
+            "Не пересказывай аннотацию механически и не используй пустые рекламные клише. " +
+            "Стиль: интеллектуальный, уверенный, ясный, сдержанный; без инфобизнес-пафоса. " +
+            "Структура: выразительный заголовок с названием; 1 абзац — о какой проблеме, теме или области опыта книга; 1 абзац — что читатель найдёт внутри и чем материал может быть полезен, строго по исходной аннотации; заключительная короткая строка с приглашением ознакомиться; затем ссылка. " +
+            "Допускаются 2–4 уместных эмодзи и короткие абзацы. Не используй Markdown-звёздочки, хештеги, капслок и чрезмерные обещания. " +
+            "Ссылка должна быть приведена полностью и без изменений.\n\n" +
+            "Формируй самостоятельный анонс, а не сухое уведомление о выходе.";
         const cleanDesc = (incomingProduct.description || "")
             .replace(/[*#`]/g, "")
             .replace(/[\-\•]\s+/g, "")
