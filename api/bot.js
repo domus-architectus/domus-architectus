@@ -132,7 +132,8 @@ module.exports = async (req, res) => {
         
         if (update.message && update.message.text) {
             const chatId = update.message.chat.id;
-            const text = update.message.text.trim();
+            const message = update.message;
+            const text = message.text.trim();
             const lowerText = text.toLowerCase();
 
             // ХЕНДЛЕР УДАЛЕНИЯ КАРТОЧКИ ПО ССЫЛКЕ
