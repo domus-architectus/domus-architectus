@@ -171,7 +171,6 @@ module.exports = async (req, res) => {
 
                 await sendTelegram(chatId, `⚡ Обнаружен текстовый маркер. Запускаю парсинг Gumroad для категории: ${targetCategory}...`);
                 await finalizeProductCreation(chatId, { type: 'gumroad', url: cleanUrl, category: targetCategory });
-                if (gumroadSessions[chatId]) delete gumroadSessions[chatId];
                 return res.status(200).send("ОК");
             }
 
