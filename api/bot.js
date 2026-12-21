@@ -398,7 +398,7 @@ async function finalizeProductCreation(chatId, config) {
             .replace(/\n+/g, " ")
             .trim();
 
-        const prompt = `Сформируй сухой информационный текст. Проект: "${incomingProduct.title}". Аннотация: ${cleanDesc}. Ссылка: ${targetLinkForPromo}`;
+        const prompt = `Подготовь редакционный анонс для Telegram-канала Domus Architectus. Название: "${incomingProduct.title}". Исходная аннотация: ${cleanDesc}. Официальная ссылка: ${targetLinkForPromo}. Раскрой тему, содержание и практическую ценность только в пределах исходных данных.`;
 
         const aiResponse = await ai.models.generateContent({
             model: "gemini-2.5-flash",
